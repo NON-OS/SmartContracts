@@ -34,7 +34,7 @@ interface IRouter {
     ) external payable;
 }
 
-/// @title The live $NOX token, V3_1, on a fork of Ethereum mainnet.
+/// @title The live $NOX token, V3_2 (V3_1 and a recovery function), on a fork of Ethereum mainnet.
 /// @notice Reads the live state and replays real trades on a local fork;
 ///         nothing is sent to the chain. Skipped unless MAINNET_RPC_URL is set.
 contract NOXTokenV3_1ForkTest is Test {
@@ -66,9 +66,9 @@ contract NOXTokenV3_1ForkTest is Test {
         got = NOX.balanceOf(buyer) - before;
     }
 
-    /// @notice The proxy runs V3_1 and the Safe holds every role.
+    /// @notice The proxy runs V3_2 and the Safe holds every role.
     function test_live_version_and_roles() public view {
-        assertEq(NOX.noxVersion(), "NONOS_NOX_MAINNET_V3_1");
+        assertEq(NOX.noxVersion(), "NONOS_NOX_MAINNET_V3_2");
         assertTrue(NOX.hasRole(0x00, SAFE));
         assertTrue(NOX.hasRole(keccak256("GOVERNOR_ROLE"), SAFE));
         assertTrue(NOX.hasRole(keccak256("UPGRADER_ROLE"), SAFE));
