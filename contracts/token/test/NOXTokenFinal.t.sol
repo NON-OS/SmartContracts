@@ -102,6 +102,15 @@ contract NOXTokenFinalTest is Test {
         nox.initializeFinal();
     }
 
+    /// @notice The bare implementation cannot be initialized by anyone: its
+    ///         constructor disables initializers.
+    function testFuzz_bare_implementation_cannot_be_initialized(address caller) public {
+        NONOS_NOX_FINAL bare = new NONOS_NOX_FINAL();
+        vm.prank(caller);
+        vm.expectRevert();
+        bare.initializeFinal();
+    }
+
     /// @notice Every upgrade is refused, whoever asks.
     function testFuzz_upgrades_are_refused(address caller) public {
         address impl = address(new NONOS_NOX_FINAL());

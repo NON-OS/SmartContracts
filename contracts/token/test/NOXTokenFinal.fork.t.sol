@@ -99,6 +99,23 @@ contract NOXTokenFinalForkTest is Test {
         assertEq(transferBps, 0);
     }
 
+    /// @notice Every address that ever held a role on the token holds none of
+    ///         the old roles after the upgrade. The list is every RoleGranted
+    ///         recipient on the proxy since its deployment at block 23,268,100:
+    ///         the deployer and the Safe. Only the Safe keeps TAX_ROLE.
+    function test_no_old_role_has_a_holder() public view {
+        address[2] memory everHeld = [0xa12eCf0CDfC9D53FFafbdef43696cE615E662B33, SAFE];
+        bytes32[4] memory oldRoles =
+            [bytes32(0x00), keccak256("GOVERNOR_ROLE"), keccak256("UPGRADER_ROLE"), keccak256("EMERGENCY_ROLE")];
+        for (uint256 i = 0; i < everHeld.length; i++) {
+            for (uint256 j = 0; j < oldRoles.length; j++) {
+                assertFalse(NOX.hasRole(oldRoles[j], everHeld[i]));
+            }
+        }
+        assertFalse(NOX.hasRole(NOX.TAX_ROLE(), everHeld[0]));
+        assertTrue(NOX.hasRole(NOX.TAX_ROLE(), SAFE));
+    }
+
     /// @notice The Safe cannot upgrade again.
     function test_no_further_upgrade() public {
         address impl = address(new NONOS_NOX_FINAL());
