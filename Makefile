@@ -1,6 +1,6 @@
 # Rebuild every live contract and compare it with mainnet. See README.md.
 
-.PHONY: deps verify verify-chain secrets
+.PHONY: deps verify verify-chain test test-fork coverage secrets
 
 deps:
 	npm ci --ignore-scripts --no-audit --no-fund
@@ -10,6 +10,15 @@ verify: deps
 
 verify-chain: deps
 	python3 -I tools/reproduce.py --rpc "$(RPC)"
+
+test: deps
+	forge test
+
+test-fork: deps
+	MAINNET_RPC_URL="$(RPC)" forge test
+
+coverage: deps
+	forge coverage --ir-minimum --report summary
 
 secrets:
 	gitleaks detect --source . --redact --no-banner
