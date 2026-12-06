@@ -66,15 +66,15 @@
    "creation_tx": "0x675db0e4dc48c26a0b7733a4e29a907085efbfa56ebff4d5c2f66750a85097ff",
    "block": 25960123,
    "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
-   "sourcify_match": "49807408",
    "runtime_length": 21936,
-   "runtime_sha256_masked": "0xf51b3e4ed0a74454e766c6be5b20962784e32c16bc308bd5396d98bb910e93ea"
+   "runtime_sha256_masked": "0xf51b3e4ed0a74454e766c6be5b20962784e32c16bc308bd5396d98bb910e93ea",
+   "sourcify_match": "49807408"
   },
   {
    "name": "NOX token V3_2 implementation",
    "address": "0x893db5816d98632728C1432083514AE58A0e83bf",
    "proxy": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
-   "status": "live: the $NOX proxy runs it until the final upgrade",
+   "status": "superseded by the final implementation at block 26,574,147",
    "target": "contracts/token/NOXTokenV3_2.sol:NONOS_NOX_MAINNET_V3_2",
    "compiler": "0.8.24",
    "compiler_long": "0.8.24+commit.e11b9ed9",
@@ -138,15 +138,15 @@
    "creation_tx": "0x265a7ae3d82c26992a6d84458debdb5dcb072d33b6b0e87a9b080099ceb0495d",
    "block": 26372740,
    "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
-   "sourcify_match": "58947108",
    "runtime_length": 22787,
-   "runtime_sha256_masked": "0xfe842b304647b86e5ca16ce17fd7ceb359aa87d86d7ec5d7eda6d1247b5c596c"
+   "runtime_sha256_masked": "0xfe842b304647b86e5ca16ce17fd7ceb359aa87d86d7ec5d7eda6d1247b5c596c",
+   "sourcify_match": "58947108"
   },
   {
-   "name": "NOX token final",
-   "address": null,
+   "name": "NOX token final implementation",
+   "address": "0x961df76e76c4455fb7580A5E0330F03e4C07d409",
    "proxy": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
-   "status": "not deployed: the build the final upgrade deploys behind the $NOX proxy",
+   "status": "live: the $NOX proxy runs it since block 26,574,147; no further upgrade is possible",
    "target": "contracts/token/NOXTokenFinal.sol:NONOS_NOX_FINAL",
    "compiler": "0.8.24",
    "compiler_long": "0.8.24+commit.e11b9ed9",
@@ -206,6 +206,10 @@
    "aliases": {
     "contracts/token/": "contracts/token/src/"
    },
+   "creation_tx": "0x7c8e77e3faa52680ac4c94d0f4289b7bc584d55521c4a1e32461a4a476fc0d7d",
+   "block": 26574141,
+   "deployer": "0x5F264681887883d2E163b204Eeb465A4783BB45b",
+   "upgrade_tx": "0xbf76c90ac1b47e4a598c7fe520a5a9c81f1aa8c38eaa2ed04f751b73a199142b",
    "runtime_length": 14389,
    "runtime_sha256_masked": "0x073c2ea13beaf6b740925f55cbedd39582cbd2b6e6bb102c78768c5c0c4553e0",
    "runtime_keccak_masked": "0x5e2d5b0ae360d0bc2744d315e59c5eadf5982835ed82a05d670f5e960c75d23f"
@@ -263,9 +267,9 @@
    "creation_tx": "0x56e8ab0de059226adb891718cd7051071c2e6c281a83ab0af1dab56f8db62680",
    "block": 25232223,
    "deployer": "0xB715D02F81523a51F12b22f0132cBAB845Ae1773",
-   "sourcify_match": "38627614",
    "runtime_length": 22514,
-   "runtime_sha256_masked": "0xfdfbd0c01a87d1578cf6ab957070da2bb743eb11b165f3236d6c0104257d58c5"
+   "runtime_sha256_masked": "0xfdfbd0c01a87d1578cf6ab957070da2bb743eb11b165f3236d6c0104257d58c5",
+   "sourcify_match": "38627614"
   },
   {
    "name": "ZeroState Pass (ZSP)",
@@ -311,9 +315,9 @@
    "creation_tx": "0x6ac17b4104abd050a95f72ac02f03af0be296015fcb375746c5fa2e875a780db",
    "block": 22726209,
    "deployer": "0xc3235a772926aC06ed9F866e88A36836803483Ac",
-   "sourcify_match": "8402517",
    "runtime_length": 9417,
-   "runtime_sha256_masked": "0x35c7fc3c244ea6cb658359c86e36c59600244ac6944ebb9d8f3177745d9d7333"
+   "runtime_sha256_masked": "0x35c7fc3c244ea6cb658359c86e36c59600244ac6944ebb9d8f3177745d9d7333",
+   "sourcify_match": "8402517"
   }
  ]
 }
