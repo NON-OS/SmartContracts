@@ -20,12 +20,13 @@ interface IRouter {
     ) external payable;
 }
 
-/// @title The final upgrade, run on a fork of Ethereum mainnet.
-/// @notice The Safe, impersonated on the local fork only, upgrades the live
-///         proxy to the final implementation with initializeFinal(), as the
-///         upgrade transaction will. Balances, supply and allowances are read
-///         before and after; real Uniswap V2 trades follow. Nothing is sent
-///         to the chain. Skipped unless MAINNET_RPC_URL is set.
+/// @title The final implementation on a fork of Ethereum mainnet.
+/// @notice Mainnet's $NOX runs the final implementation since block
+///         26,574,147. On a fork of an earlier block the Safe, impersonated on
+///         the fork only, makes the upgrade first, as it did on mainnet.
+///         Balances and supply are read before and after; real Uniswap V2
+///         trades follow. Nothing is sent to the chain. Skipped unless
+///         MAINNET_RPC_URL is set.
 contract NOXTokenFinalForkTest is Test {
     NONOS_NOX_FINAL constant NOX = NONOS_NOX_FINAL(payable(0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA));
     address constant SAFE = 0x3a52ea60F61036Afbbec25F46a64485Ac4477Ccc;
@@ -52,9 +53,13 @@ contract NOXTokenFinalForkTest is Test {
         daoBalance = NOX.balanceOf(DAO);
         pairBalance = NOX.balanceOf(PAIR);
         burned = NOX.totalBurned();
-        address impl = address(new NONOS_NOX_FINAL());
-        vm.prank(SAFE);
-        NOX.upgradeToAndCall(impl, abi.encodeCall(NONOS_NOX_FINAL.initializeFinal, ()));
+        // Mainnet runs the final implementation since block 26,574,147; on an
+        // earlier block the upgrade is made here as the Safe made it.
+        if (keccak256(bytes(NOX.noxVersion())) != keccak256("NONOS_NOX_FINAL")) {
+            address impl = address(new NONOS_NOX_FINAL());
+            vm.prank(SAFE);
+            NOX.upgradeToAndCall(impl, abi.encodeCall(NONOS_NOX_FINAL.initializeFinal, ()));
+        }
         vm.deal(buyer, 100 ether);
     }
 
@@ -77,7 +82,7 @@ contract NOXTokenFinalForkTest is Test {
         vm.stopPrank();
     }
 
-    /// @notice The upgrade moves no token: supply, balances and burned total are as before.
+    /// @notice The final implementation, with supply, balances and burned total as read.
     function test_upgrade_keeps_every_balance() public view {
         assertEq(NOX.noxVersion(), "NONOS_NOX_FINAL");
         assertEq(NOX.totalSupply(), supply);
