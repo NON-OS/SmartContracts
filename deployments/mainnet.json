@@ -1,0 +1,251 @@
+{
+ "chain": "Ethereum mainnet (chain id 1)",
+ "note": "Each contract rebuilds byte for byte from this repository: make verify",
+ "contracts": [
+  {
+   "name": "NOX token V3_1 implementation",
+   "address": "0x9bf9d1DC66C7c571b59F5A9195F46D2d19CDFb3c",
+   "proxy": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
+   "status": "live: the $NOX proxy runs it",
+   "target": "contracts/token/NOXTokenV3_1.sol:NONOS_NOX_MAINNET_V3_1",
+   "compiler": "0.8.24",
+   "compiler_long": "0.8.24+commit.e11b9ed9",
+   "settings": {
+    "viaIR": true,
+    "metadata": {
+     "appendCBOR": true,
+     "bytecodeHash": "ipfs",
+     "useLiteralContent": false
+    },
+    "optimizer": {
+     "runs": 1,
+     "enabled": true
+    },
+    "evmVersion": "paris",
+    "remappings": [
+     "forge-std/=lib/forge-std/src/",
+     "@openzeppelin/=node_modules/@openzeppelin/"
+    ]
+   },
+   "sources": [
+    "contracts/token/NOXTokenV3.sol",
+    "contracts/token/NOXTokenV3_1.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/NoncesUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "node_modules/@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+    "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol"
+   ],
+   "aliases": {
+    "contracts/token/": "contracts/token/src/"
+   },
+   "creation_tx": "0x675db0e4dc48c26a0b7733a4e29a907085efbfa56ebff4d5c2f66750a85097ff",
+   "block": 25960123,
+   "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
+   "sourcify_match": "49807408",
+   "runtime_length": 21936,
+   "runtime_keccak_masked": "0x7f5dd0a80f9cc0fe95e67bc8df1a4326bde63e37aca616d349114e0e0007694e"
+  },
+  {
+   "name": "NOX token V3_2 implementation",
+   "address": "0x893db5816d98632728C1432083514AE58A0e83bf",
+   "proxy": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
+   "status": "deployed, not live: the recovery of blacklisted balances runs through it",
+   "target": "contracts/token/NOXTokenV3_2.sol:NONOS_NOX_MAINNET_V3_2",
+   "compiler": "0.8.24",
+   "compiler_long": "0.8.24+commit.e11b9ed9",
+   "settings": {
+    "viaIR": true,
+    "metadata": {
+     "appendCBOR": true,
+     "bytecodeHash": "ipfs",
+     "useLiteralContent": false
+    },
+    "optimizer": {
+     "runs": 1,
+     "enabled": true
+    },
+    "evmVersion": "paris",
+    "remappings": [
+     "forge-std/=lib/forge-std/src/",
+     "@openzeppelin/=node_modules/@openzeppelin/",
+     "halmos-cheatcodes/=lib/halmos-cheatcodes/src/"
+    ]
+   },
+   "sources": [
+    "contracts/token/NOXTokenV3.sol",
+    "contracts/token/NOXTokenV3_1.sol",
+    "contracts/token/NOXTokenV3_2.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/NoncesUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "node_modules/@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+    "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol"
+   ],
+   "aliases": {
+    "contracts/token/NOXTokenV3_2.sol": "contracts/token/src/recovery/NOXTokenV3_2.sol",
+    "contracts/token/NOXTokenV3_1.sol": "contracts/token/src/recovery/NOXTokenV3_1.sol",
+    "contracts/token/": "contracts/token/src/"
+   },
+   "creation_tx": "0x265a7ae3d82c26992a6d84458debdb5dcb072d33b6b0e87a9b080099ceb0495d",
+   "block": 26372740,
+   "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
+   "sourcify_match": "58947108",
+   "runtime_length": 22787,
+   "runtime_keccak_masked": "0xc376f81db9a7b55905f6675a2cf5fd305275033356eb505a1dc42c059b7e5086"
+  },
+  {
+   "name": "NOX staking V4Restore implementation",
+   "address": "0x33a701dD66C145772Bf648d3E774E926010e48BB",
+   "proxy": "0xa94d6009790Ba13597A1E1b7cF4e1531eA513613",
+   "status": "live: the staking proxy runs it",
+   "target": "contracts/staking/NOXStakingV4Restore.sol:NOXStakingV4Restore",
+   "compiler": "0.8.24",
+   "compiler_long": "0.8.24+commit.e11b9ed9",
+   "settings": {
+    "viaIR": true,
+    "metadata": {
+     "appendCBOR": true,
+     "bytecodeHash": "ipfs",
+     "useLiteralContent": false
+    },
+    "optimizer": {
+     "runs": 1,
+     "enabled": true
+    },
+    "evmVersion": "paris",
+    "remappings": [
+     "forge-std/=lib/forge-std/src/",
+     "@openzeppelin/=node_modules/@openzeppelin/",
+     "hardhat/=node_modules/hardhat/"
+    ]
+   },
+   "sources": [
+    "contracts/staking/NOXStakingV4.sol",
+    "contracts/staking/NOXStakingV4Restore.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "node_modules/@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol"
+   ],
+   "aliases": {
+    "contracts/staking/": "contracts/staking/src/"
+   },
+   "creation_tx": "0x56e8ab0de059226adb891718cd7051071c2e6c281a83ab0af1dab56f8db62680",
+   "block": 25232223,
+   "deployer": "0xB715D02F81523a51F12b22f0132cBAB845Ae1773",
+   "sourcify_match": "38627614",
+   "runtime_length": 22514,
+   "runtime_keccak_masked": "0x0aedbdd468876e35861f3228b0522198525790b3af6a86aeb360edb9621df7d0"
+  },
+  {
+   "name": "ZeroState Pass (ZSP)",
+   "address": "0x7b575DD8e8b111c52Ab1e872924d4Efd4DF403df",
+   "proxy": null,
+   "status": "live, not upgradeable",
+   "target": "contracts/ZeroState.sol:ZeroState",
+   "compiler": "0.8.20",
+   "compiler_long": "0.8.20+commit.a1b79de6",
+   "settings": {
+    "libraries": {},
+    "optimizer": {
+     "runs": 200,
+     "enabled": true
+    },
+    "evmVersion": "paris"
+   },
+   "sources": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/interfaces/IERC165.sol",
+    "@openzeppelin/contracts/interfaces/IERC4906.sol",
+    "@openzeppelin/contracts/interfaces/IERC721.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+    "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol",
+    "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/Counters.sol",
+    "@openzeppelin/contracts/utils/Strings.sol",
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "@openzeppelin/contracts/utils/math/Math.sol",
+    "@openzeppelin/contracts/utils/math/SignedMath.sol",
+    "contracts/ZeroState.sol"
+   ],
+   "aliases": {
+    "contracts/ZeroState.sol": "contracts/zsp/src/ZeroState.sol",
+    "@openzeppelin/contracts/": "node_modules/@openzeppelin/contracts-v4/"
+   },
+   "creation_tx": "0x6ac17b4104abd050a95f72ac02f03af0be296015fcb375746c5fa2e875a780db",
+   "block": 22726209,
+   "deployer": "0xc3235a772926aC06ed9F866e88A36836803483Ac",
+   "sourcify_match": "8402517",
+   "runtime_length": 9417,
+   "runtime_keccak_masked": "0x0c642c9ccbffdaff8b3f3520404faed609950f2425f22859c49b913bd1740eb4"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nox-smartcontracts",
+  "private": true,
+  "license": "MIT",
+  "description": "Source, tests and byte-for-byte reproduction of the NOX contracts live on Ethereum mainnet.",
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.0.0",
+    "@openzeppelin/contracts-upgradeable": "5.0.0",
+    "@openzeppelin/contracts-v4": "npm:@openzeppelin/contracts@4.9.0"
+  }
+}
