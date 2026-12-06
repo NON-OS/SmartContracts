@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild every contract this repository says is live, exactly as it was
-verified, and compare the result with what runs on Ethereum mainnet.
+verified, and compare the result with what runs on Ethereum mainnet. An entry
+without an address is a build not yet deployed: it is rebuilt and compared
+with its recorded hash, so the code that will be deployed is fixed in advance.
 
 For each entry in deployments/mainnet.json the tool compiles the listed
 source units with the pinned solc release and the recorded settings (solc
@@ -105,8 +107,9 @@ def main():
         built, spans = compile_entry(e)
         got = digest(masked(built, spans))
         ok = got == e["runtime_sha256_masked"] and len(built) == e["runtime_length"]
-        line = f"{e['name']:<28} {e['address']}  {'ok  ' if ok else 'FAIL'} rebuilt {got[:18]}"
-        if rpc:
+        where = e["address"] or "not deployed".ljust(42)
+        line = f"{e['name']:<28} {where}  {'ok  ' if ok else 'FAIL'} rebuilt {got[:18]}"
+        if rpc and e["address"]:
             live = chain_code(rpc, e["address"])
             same = len(live) == len(built) and masked(live, spans) == masked(built, spans)
             ok = ok and same

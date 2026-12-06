@@ -143,6 +143,74 @@
    "runtime_sha256_masked": "0xfe842b304647b86e5ca16ce17fd7ceb359aa87d86d7ec5d7eda6d1247b5c596c"
   },
   {
+   "name": "NOX token final",
+   "address": null,
+   "proxy": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
+   "status": "not deployed: the build the final upgrade deploys behind the $NOX proxy",
+   "target": "contracts/token/NOXTokenFinal.sol:NONOS_NOX_FINAL",
+   "compiler": "0.8.24",
+   "compiler_long": "0.8.24+commit.e11b9ed9",
+   "settings": {
+    "viaIR": true,
+    "metadata": {
+     "appendCBOR": true,
+     "bytecodeHash": "ipfs",
+     "useLiteralContent": false
+    },
+    "optimizer": {
+     "runs": 1,
+     "enabled": true
+    },
+    "evmVersion": "paris",
+    "remappings": [
+     "forge-std/=lib/forge-std/src/",
+     "@openzeppelin/=node_modules/@openzeppelin/"
+    ]
+   },
+   "sources": [
+    "contracts/token/NOXTokenFinal.sol",
+    "contracts/token/NOXTokenV3.sol",
+    "contracts/token/NOXTransferAuthorization.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/NoncesUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC1271.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "node_modules/@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "node_modules/@openzeppelin/contracts/utils/StorageSlot.sol",
+    "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+    "node_modules/@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol",
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+    "node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol"
+   ],
+   "aliases": {
+    "contracts/token/": "contracts/token/src/"
+   },
+   "runtime_length": 14389,
+   "runtime_sha256_masked": "0x073c2ea13beaf6b740925f55cbedd39582cbd2b6e6bb102c78768c5c0c4553e0",
+   "runtime_keccak_masked": "0x5e2d5b0ae360d0bc2744d315e59c5eadf5982835ed82a05d670f5e960c75d23f"
+  },
+  {
    "name": "NOX staking V4Restore implementation",
    "address": "0x33a701dD66C145772Bf648d3E774E926010e48BB",
    "proxy": "0xa94d6009790Ba13597A1E1b7cF4e1531eA513613",
