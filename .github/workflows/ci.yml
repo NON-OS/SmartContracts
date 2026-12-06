@@ -42,7 +42,7 @@ jobs:
       - run: make coverage
 
   analyze:
-    name: Slither, every finding triaged
+    name: Slither and Aderyn, every finding triaged
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -61,6 +61,18 @@ jobs:
           tar xzf "$RUNNER_TEMP/foundry.tgz" -C "$RUNNER_TEMP/foundry" forge
           echo "$RUNNER_TEMP/foundry" >> "$GITHUB_PATH"
       - run: pipx install slither-analyzer==0.11.3
+      - name: Aderyn 0.6.8, built from its tagged commit, cached by commit
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: ~/aderyn
+          key: aderyn-a288420403cb1ae5f38ce606c3a6d4e605b9c81d
+      - run: |
+          set -euo pipefail
+          if [ ! -x ~/aderyn/bin/aderyn ]; then
+            RUSTC_BOOTSTRAP=1 cargo install --git https://github.com/Cyfrin/aderyn \
+              --rev a288420403cb1ae5f38ce606c3a6d4e605b9c81d --locked aderyn --root ~/aderyn
+          fi
+          echo "$HOME/aderyn/bin" >> "$GITHUB_PATH"
       - run: make analyze
 
   secrets:

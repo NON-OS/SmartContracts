@@ -23,6 +23,7 @@ coverage: deps
 analyze: deps
 	forge build --build-info --skip "*/test/**"
 	python3 -I tools/slither_check.py
+	python3 -I tools/aderyn_check.py
 
 secrets:
 	gitleaks detect --source . --redact --no-banner
