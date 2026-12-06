@@ -1,6 +1,6 @@
 # Rebuild every live contract and compare it with mainnet. See README.md.
 
-.PHONY: deps verify verify-chain test test-fork coverage secrets
+.PHONY: deps verify verify-chain test test-fork coverage analyze secrets
 
 deps:
 	npm ci --ignore-scripts --no-audit --no-fund
@@ -19,6 +19,10 @@ test-fork: deps
 
 coverage: deps
 	forge coverage --ir-minimum --report summary
+
+analyze: deps
+	forge build --build-info --skip "*/test/**"
+	python3 -I tools/slither_check.py
 
 secrets:
 	gitleaks detect --source . --redact --no-banner
