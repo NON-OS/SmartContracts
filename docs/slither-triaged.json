@@ -474,36 +474,6 @@
   "check": "naming-convention",
   "where": "contracts/token/src/NOXTokenFinal.sol"
  },
- "48eec2ba70faee118d2c3b44cbc54b61b057e9f89ebd1fc5968165db9943112a": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
- "5d16c09328c3113bf4b18848a39a44fda6d6304e59ea3f431045cdd782f28a05": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
- "6dfefb4dabc72d284271e77e0beed91201a4316706f763029562bcefee8c585d": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
- "a8bcebda34f328441cd20da1a316764da5b90ba4b2c547285a77d8f14b14f9b8": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
- "c32a4808b987aab1dbe7faa72e6f7c4a3031499134135911b011f131b754af29": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
- "faf8087c891f064e4c675c49e951e2c9c41cde775bd59b57307dfed83872518f": {
-  "impact": "Informational",
-  "check": "unindexed-event-address",
-  "where": "contracts/token/src/NOXTokenV3.sol"
- },
  "06520f546f338605a378b78b4a7197b83d3352a93e288557a916c30a9b302479": {
   "impact": "Informational",
   "check": "unused-state",
