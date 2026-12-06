@@ -17,7 +17,9 @@ byte fails.
   python3 -I tools/reproduce.py --rpc URL  also against the code at each address
 
 solc is downloaded once from binaries.soliditylang.org into ~/.cache/nox-solc
-and checked against the sha256 pinned below before it runs.
+and checked against the sha256 pinned below before it runs: the Linux build
+on Linux, the macOS build on macOS. Both builds of a version give the same
+bytes.
 """
 
 import hashlib
@@ -29,11 +31,18 @@ import sys
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SOLC = {  # version -> (release file, sha256), from binaries.soliditylang.org/linux-amd64/list.json
-    "0.8.20": ("solc-linux-amd64-v0.8.20+commit.a1b79de6",
-               "0479d44fdf9c501c25337fdc540419f1593b884a87b47f023da4f1c700fda782"),
-    "0.8.24": ("solc-linux-amd64-v0.8.24+commit.e11b9ed9",
-               "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f"),
+PLATFORM = "macosx-amd64" if sys.platform == "darwin" else "linux-amd64"
+SOLC = {  # (platform, version) -> (release file, sha256), from binaries.soliditylang.org/<platform>/list.json
+    ("linux-amd64", "0.8.20"): ("solc-linux-amd64-v0.8.20+commit.a1b79de6",
+                                "0479d44fdf9c501c25337fdc540419f1593b884a87b47f023da4f1c700fda782"),
+    ("linux-amd64", "0.8.24"): ("solc-linux-amd64-v0.8.24+commit.e11b9ed9",
+                                "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f"),
+    # macOS: 0.8.24 is a universal binary; 0.8.20 is x86-64 only and needs
+    # Rosetta 2 on Apple silicon (softwareupdate --install-rosetta).
+    ("macosx-amd64", "0.8.20"): ("solc-macosx-amd64-v0.8.20+commit.a1b79de6",
+                                 "fc329945e0068e4e955d0a7b583776dc8d25e72ab657a044618a7ce7dd0519aa"),
+    ("macosx-amd64", "0.8.24"): ("solc-macosx-amd64-v0.8.24+commit.e11b9ed9",
+                                 "cc2d44c706905ccc382f484625dff61d741e0c24232d226f139a6835fc644f3f"),
 }
 
 
@@ -44,11 +53,11 @@ def digest(data):
 
 
 def solc(version):
-    name, sha = SOLC[version]
+    name, sha = SOLC[(PLATFORM, version)]
     path = os.path.join(os.path.expanduser("~/.cache/nox-solc"), name)
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        req = urllib.request.Request("https://binaries.soliditylang.org/linux-amd64/" + name,
+        req = urllib.request.Request(f"https://binaries.soliditylang.org/{PLATFORM}/" + name,
                                      headers={"User-Agent": "nox-reproduce"})
         with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
             f.write(r.read())
