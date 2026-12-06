@@ -53,7 +53,6 @@ contract NOXStakingV4Test is Test {
     }
 
     function test_initializeV3_selector_removed() public pure {
-
         bytes4 sel = bytes4(keccak256("initializeV3(uint256)"));
         assertFalse(sel == bytes4(keccak256("reinitV4(uint256,uint256)")));
     }
@@ -108,7 +107,6 @@ contract NOXStakingV4Test is Test {
     }
 
     function test_emergencyWithdraw_non_NOX_uncapped() public {
-
         MockNOX other = new MockNOX();
         other.mint(address(stk), 1_000 ether);
 
@@ -241,11 +239,9 @@ contract NOXStakingV4Test is Test {
         assertGt(score, 0);
 
         assertEq(nox.balanceOf(alice), 1_000_000 ether - 100_000 ether);
-
     }
 
     function test_stakingTier_returns_expected_tier() public {
-
         (uint8 t0, string memory n0) = stk.stakingTier(alice);
         assertEq(t0, 0);
         assertEq(keccak256(bytes(n0)), keccak256(bytes("Void")));
@@ -258,7 +254,6 @@ contract NOXStakingV4Test is Test {
     }
 
     function test_claimRewards_partial_when_reserve_low() public {
-
         uint256 drainAmount = stk.rewardReserve() - 1 ether;
         vm.prank(admin);
         stk.emergencyWithdraw(address(nox), admin, drainAmount);
@@ -303,7 +298,6 @@ contract NOXStakingV4Test is Test {
         vm.expectRevert();
         vm.prank(alice);
         stk.unstake(100_000 ether);
-
     }
 
     function test_earlyUnlock_burns_penalty() public {
@@ -364,15 +358,8 @@ contract NOXStakingV4Test is Test {
         assertGt(stk.rewardReserve(), 0);
         assertGt(stk.rewardRunway(), 0);
 
-        (
-            uint256 ts,
-            uint256 tw,
-            uint256 reserve,
-            uint256 distributed,
-            uint256 burned,
-            uint256 emRate,
-            uint256 acc
-        ) = stk.protocolStakingStats();
+        (uint256 ts, uint256 tw, uint256 reserve, uint256 distributed, uint256 burned, uint256 emRate, uint256 acc) =
+            stk.protocolStakingStats();
         assertEq(ts, 100_000 ether);
         assertEq(distributed, 0);
         assertEq(burned, 0);
@@ -507,7 +494,6 @@ contract NOXStakingV4Test is Test {
     }
 
     function test_namespaceEligibility_full_path() public {
-
         assertFalse(stk.namespaceEligibility(alice, 0));
 
         vm.prank(alice);
@@ -531,7 +517,6 @@ contract NOXStakingV4Test is Test {
     }
 
     function test_kernel_separation_documented() public pure {
-
         assertTrue(true);
     }
 }

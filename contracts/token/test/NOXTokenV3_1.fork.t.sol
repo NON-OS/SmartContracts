@@ -20,10 +20,17 @@ interface INOX {
 
 interface IRouter {
     function swapExactTokensForETHSupportingFeeOnTransferTokens(
-        uint256 amountIn, uint256 amountOutMin, address[] calldata path, address to, uint256 deadline
+        uint256 amountIn,
+        uint256 amountOutMin,
+        address[] calldata path,
+        address to,
+        uint256 deadline
     ) external;
     function swapExactETHForTokensSupportingFeeOnTransferTokens(
-        uint256 amountOutMin, address[] calldata path, address to, uint256 deadline
+        uint256 amountOutMin,
+        address[] calldata path,
+        address to,
+        uint256 deadline
     ) external payable;
 }
 
