@@ -1,6 +1,6 @@
 # Rebuild every live contract and compare it with mainnet. See README.md.
 
-.PHONY: deps verify verify-chain test test-fork coverage analyze secrets
+.PHONY: deps verify verify-chain test test-fork layout coverage analyze secrets
 
 deps:
 	npm ci --ignore-scripts --no-audit --no-fund
@@ -16,6 +16,9 @@ test: deps
 
 test-fork: deps
 	MAINNET_RPC_URL="$(RPC)" forge test
+
+layout: deps
+	python3 -I tools/layout_check.py
 
 coverage: deps
 	forge coverage --ir-minimum --report summary
