@@ -34,25 +34,80 @@
   "check": "reentrancy-eth",
   "where": "contracts/token/src/recovery/NOXTokenV3_2.sol"
  },
+ "febdaa24e62fb9b1aa373b740fcc6eee5d3e299d5c70d243d9b7d273162c5bb5": {
+  "impact": "High",
+  "check": "reentrancy-eth",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "11cd63ce1d81c271e705e33a4c56790f63b05b5443d179d8693c263203742941": {
   "impact": "High",
   "check": "unchecked-transfer",
   "where": "contracts/zsp/src/ZeroState.sol"
+ },
+ "02d5b62bd2278e3e36d45005de08255215bf8e4d05bda915954961e38049dac1": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "0cd99573102f4471f6c7706ed93f90f5a98b381d121703bf16f518902ec0348b": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "2b59b74fb3901977f823b37eda640b29e042cdce6759fdfb3f74b4ef3d51167b": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "2e60c4c3542b10fed605147183c82ae52f79474829dc4ce41dc3b9724eeba9de": {
   "impact": "High",
   "check": "uninitialized-state",
   "where": "contracts/staking/src/NOXStakingV4.sol"
  },
+ "2f753bb560e56c69ad49dce278cbacf36a71ab89fefd8a1da70e2b15ab7d2c7a": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "36416fbb3dcff7975a9527d4cec2eae377dcf87785329b9d51a2f44747410448": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "430cf2b22419c001c677417793a0f72472c8caadb553b09348b7a74257b51496": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "a832c4289b6b5c2b145029a9a842e1837a65310be46d43b5e72ed0ab531625fb": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "da7bfea8dc396a25141dc223b443bf5161ed33806c70a66fe7e4e013f7924d62": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "dade2e4c66dcc806b9708a3b30bf93e46efa27449a790ce10f9e028c5841791c": {
   "impact": "High",
   "check": "uninitialized-state",
   "where": "contracts/staking/src/NOXStakingV4.sol"
  },
+ "e601e580d15061271ed69781dce1e58d6cfde381ff95567d836c1fc2effda1f2": {
+  "impact": "High",
+  "check": "uninitialized-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "1ee9f7cf7603b43f9c8ca832f313c136121194db20c19f3f43424fd70fd0da08": {
   "impact": "Informational",
   "check": "assembly",
   "where": "contracts/staking/src/NOXStakingV4Restore.sol"
+ },
+ "c3f6d903fc9f1220cac772a402a57119075060bd98a0ae2f2475b21f05220888": {
+  "impact": "Informational",
+  "check": "assembly",
+  "where": "contracts/token/src/NOXTransferAuthorization.sol"
  },
  "0bee8b0ba903bc4f1d7daaa9403dd4384991a85b254f9b6d37e7b2de312c0a10": {
   "impact": "Informational",
@@ -129,6 +184,11 @@
   "check": "costly-loop",
   "where": "contracts/token/src/recovery/NOXTokenV3_2.sol"
  },
+ "12a61d1e713f1451f1167350e66e6c71c55e845b8c135cf88de10b4db6b69490": {
+  "impact": "Informational",
+  "check": "low-level-calls",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "4786e8350e9ef29e8e380e0af6760ce14a08463d27104e652f1ee83be4601265": {
   "impact": "Informational",
   "check": "low-level-calls",
@@ -148,6 +208,11 @@
   "impact": "Informational",
   "check": "low-level-calls",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "92c21ab2d5b053a7f8530ce394e493def8c2f0af1a5fade37681f12d7ce80cee": {
+  "impact": "Informational",
+  "check": "low-level-calls",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "f9c98b8e41df0b495a95ed865702ad55a435fbd46a5c7366a62c9a75af7eed84": {
   "impact": "Informational",
@@ -173,6 +238,11 @@
   "impact": "Informational",
   "check": "naming-convention",
   "where": "contracts/staking/src/NOXStakingV4.sol"
+ },
+ "0bc325df8a7c71d8a87dfc153042024e240323d05e15bc6ef7698fe349680697": {
+  "impact": "Informational",
+  "check": "naming-convention",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "0f3fb0d42fec1dbee3c75defd78741d21b896ee9968b189d3aa39d75b0a454d6": {
   "impact": "Informational",
@@ -223,6 +293,11 @@
   "impact": "Informational",
   "check": "naming-convention",
   "where": "contracts/zsp/src/ZeroState.sol"
+ },
+ "361bb41a820b67640fba291de46e2e311cc1a7037be20578bc0c9c2faf10578d": {
+  "impact": "Informational",
+  "check": "naming-convention",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "44ef02719080491efd63c7080c8e8a7d7922aa3f4c19b7fe28a19b5f0e430851": {
   "impact": "Informational",
@@ -394,15 +469,200 @@
   "check": "naming-convention",
   "where": "contracts/token/src/NOXTokenV3.sol"
  },
+ "fcd188a3843a342baf824957a974942a5174e19adc4f5a098a40b8587d17b371": {
+  "impact": "Informational",
+  "check": "naming-convention",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "48eec2ba70faee118d2c3b44cbc54b61b057e9f89ebd1fc5968165db9943112a": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "5d16c09328c3113bf4b18848a39a44fda6d6304e59ea3f431045cdd782f28a05": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "6dfefb4dabc72d284271e77e0beed91201a4316706f763029562bcefee8c585d": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "a8bcebda34f328441cd20da1a316764da5b90ba4b2c547285a77d8f14b14f9b8": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "c32a4808b987aab1dbe7faa72e6f7c4a3031499134135911b011f131b754af29": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "faf8087c891f064e4c675c49e951e2c9c41cde775bd59b57307dfed83872518f": {
+  "impact": "Informational",
+  "check": "unindexed-event-address",
+  "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "06520f546f338605a378b78b4a7197b83d3352a93e288557a916c30a9b302479": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "2e3b805274e85e9c7c4bfa35d0969cfb0bd5df91d3b56f200d6ce4778f16a40d": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "2eb8ad54d8fafb3428c3dbf35e203f9793d6fa6fed072ec652a03e0aefb43d83": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "355ccbe1b571182c0316835f8260cd9ccc24dd97338d7e875997dbbb67b8e158": {
   "impact": "Informational",
   "check": "unused-state",
   "where": "contracts/token/src/recovery/NOXTokenV3_2.sol"
  },
+ "3617c6ae6cb57d478a57514442204ce1975d0b18ab7912e79f794b00da29a3cf": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "38ef34d42490b750fc020339e88f3bed37f17dc1b5b629314db3665b30f994b4": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "3e1c13c1399ecb647749ec66fbef21d123574c92ca797e8073c7bee68ec076d9": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "4b0420fe9093124851bd1389333f4e3b5660ccf45b98f19ce3b56c793f56ca17": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "5b88d9ef87e84e4dfc37b652c4a20415db895f15ebcf20739023e3d12060f833": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "5d9975f42bb800ea0f3b137c7726e44dc3ef8370f27bd120e4e7a2df54253300": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "66b3695f9ecce97f336732508a50fae5f63cdb9047d5c82befcf99acd7ef8772": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "7040de3acd646ddae83eb84eb047258c3f21be39d3dd982be32ba4b701febb1b": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "720387fb6b2f6e816070c1346977a6b795e5eab28dfff5021feceae367f22ad6": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "74cc4abcf7d9b02095f9af4f1ea03823709c88c90dcebd249d5c58262afb6a8c": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "759c616c54c7aa3c60ebf32c74eb566bb15fcbd4c3430d3d7f1f474455c531e8": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "8331da76b79f599b41214167e0117e3229a3583675fa3f09ab11b9255e86009b": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "87dd78ef0b0e595c2f462941150e0ccb18f542af5768bcf58251e37e09784aaf": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "90170bac408fc0ff84941fcc527af9181a0b1ec1bc20735f54579c510145695b": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "92483a24b9fc8ca222da86afb34237814aba15c8f9a1782c60a4020c06c62dde": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "af4ddb177f85365439f49d3e60e0f22b8dccbb3570a3a0b184d2b5917224eb6a": {
   "impact": "Informational",
   "check": "unused-state",
   "where": "contracts/token/src/NOXTokenV3_1.sol"
+ },
+ "c1380dbc5ab41c88d76c323f6221a94c6bacfe06e08a36f6c6cee9ea8f0a1bb2": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "c8f6e80532e82da614504cc1a87d1d5787f9664307f82423c97d17bbe2bb2443": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "cd67380d58b3efa2b213b4774f1cba5869fcc92a56f30c50effd34da0bf67970": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d6d8768db93c5e42b8582e76063d7767160a7dc6cc46d719dc2f34c05f330308": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d6efd5bcb6bcae61fa72630c9ecde5258e76a1b0cdfa0a48b4ed21d25b0f3340": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d7e5ec0b6e74f460920a3873ee33f9fc5c04c30b82eec3bf85be432248383b9a": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d8b453e24e644cda853a144d8d1696ed3605261ccf4e435fa5341eb24ee93ac4": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d91d62c11f8b2796892897d51388a9015744f5e37a150fefaa73e9c0ddc61d02": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "e419d878aa52e9439bb8a82ba1edd2a39e9ec56442ccb955c5aca5f8ad088754": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "e76995815db1f63f227fedf02f577d928fd17678b0302d55a3ab9bad372092f7": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "f49e22f115af898f26bb180cc7d4e28d62b1b11e15451a7013c43619123aa618": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "f4fc4b8b365543b19b323561186e86161a3c5eaeda3776ae3e7bce1f661e198c": {
+  "impact": "Informational",
+  "check": "unused-state",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "17fb77052e1b9e0e3234eb7a470119bf9189aa90c3f8c5e7ea30a1a9d642c39a": {
   "impact": "Low",
@@ -489,10 +749,20 @@
   "check": "reentrancy-benign",
   "where": "contracts/token/src/NOXTokenV3.sol"
  },
+ "b64f7c4be7724808c87f91557c446b4dadbe763eae607786b0e3e43bf768e3cc": {
+  "impact": "Low",
+  "check": "reentrancy-benign",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "bc099baf25adb38290263fc1264bc9fcdaae3c1bb910429b23c6b17365064496": {
   "impact": "Low",
   "check": "reentrancy-benign",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "22aae71a4bd6439312b9f3c8a911c092e38e87e09cbf7819d26cbca28cee6332": {
+  "impact": "Low",
+  "check": "reentrancy-events",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "63f1fff909439fc0ba0abc2934a8ddaca9d6a3fe3543a8d3f05efd87e1345bdf": {
   "impact": "Low",
@@ -519,10 +789,20 @@
   "check": "reentrancy-events",
   "where": "contracts/token/src/recovery/NOXTokenV3_1.sol"
  },
+ "efcdd1f200108d65eab8d32c156c9a9985ebce11254ba26055b16bcf6cdb0975": {
+  "impact": "Low",
+  "check": "reentrancy-events",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "f3fd1e244d7a90d82cfc09eefc93b209888cf3dde8a10d6c2d4ba207647cce9f": {
   "impact": "Low",
   "check": "reentrancy-events",
   "where": "contracts/token/src/recovery/NOXTokenV3_2.sol"
+ },
+ "f41cc9daa9135a2e45b5c192165f12b38ac0349e1159f4924d351977fd33b7cc": {
+  "impact": "Low",
+  "check": "reentrancy-events",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "0633642d2491cefc527892f56800fbc924a7c9908bae70c5ae289ab3422ac80c": {
   "impact": "Low",
@@ -609,10 +889,20 @@
   "check": "timestamp",
   "where": "contracts/staking/src/NOXStakingV4.sol"
  },
+ "b77c8ec5ef6f82a413642ebd1cae6558ec9e27d795df2c3f2b7bc2aa82d01022": {
+  "impact": "Low",
+  "check": "timestamp",
+  "where": "contracts/token/src/NOXTransferAuthorization.sol"
+ },
  "bce2a0e1fb6060a7d087303b55475cd6ef3b0727ad5dd486fb036feea55b973d": {
   "impact": "Low",
   "check": "timestamp",
   "where": "contracts/staking/src/NOXStakingV4.sol"
+ },
+ "daeeae0239a41303880acac7cf275b55ace2e4f66e3f071653740a59e92024ce": {
+  "impact": "Low",
+  "check": "timestamp",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "f0c2e2616947fc216a5633acb49b9c7b837581742dd752161fe5bfe6a99dd779": {
   "impact": "Low",
@@ -649,6 +939,11 @@
   "check": "divide-before-multiply",
   "where": "contracts/token/src/recovery/NOXTokenV3_1.sol"
  },
+ "1b5a5c23512c03c82ab7dba24c4432c454a72f724b03791ffebb1b9e63abc6a0": {
+  "impact": "Medium",
+  "check": "divide-before-multiply",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "1dbb7d804b886d822c1dd880cb17f1b85d27fab8eb55d23dfc4f792c463b9794": {
   "impact": "Medium",
   "check": "divide-before-multiply",
@@ -663,6 +958,11 @@
   "impact": "Medium",
   "check": "divide-before-multiply",
   "where": "contracts/token/src/NOXTokenV3_1.sol"
+ },
+ "9dd9c6e9e08f0a12bd2e51b459ba187eed5ca410746729d9301b378a0864fd16": {
+  "impact": "Medium",
+  "check": "divide-before-multiply",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "c1b6ceb5739f5a933883c4c92b71f4abf82f38c87eaf4e6130a809351ff76749": {
   "impact": "Medium",
@@ -689,10 +989,25 @@
   "check": "incorrect-equality",
   "where": "contracts/staking/src/NOXStakingV4.sol"
  },
+ "2d4dac0d7bf7b7bbe7ea33c32ab3c0054366a0dee1ca0326080e00531833df9a": {
+  "impact": "Medium",
+  "check": "incorrect-equality",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "44394524658ad3338155b67a9d8cb0aacc050575fc193fec8d32b6c835a77de4": {
   "impact": "Medium",
   "check": "incorrect-equality",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "6c7c37d93aba205dd891cda4c1cb6006054247163ab9db641934f14a743aa3dd": {
+  "impact": "Medium",
+  "check": "incorrect-equality",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "6eb62e5e35e102eac0fc75d6175bc9b756dce62fe4f4a0350550d7435b0d26a7": {
+  "impact": "Medium",
+  "check": "incorrect-equality",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "6efc0293219b16a5dd0f15c0a6a55a2a8a87af5806ade8a8973bb9bf0ec96aac": {
   "impact": "Medium",
@@ -754,6 +1069,11 @@
   "check": "unused-return",
   "where": "contracts/token/src/NOXTokenV3_1.sol"
  },
+ "2efa3423c8c1abfc0fb82cbbb99ba5b034d52f699fe123ae4fec200cc0e2a191": {
+  "impact": "Medium",
+  "check": "unused-return",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "59b0a0c7b9fa1a454ad77126648af05626f1453f3142ef5a7f79b1f66e94a730": {
   "impact": "Medium",
   "check": "unused-return",
@@ -764,20 +1084,140 @@
   "check": "unused-return",
   "where": "contracts/token/src/NOXTokenV3.sol"
  },
+ "0257e96ec13fd8867edacadb2e8b24b1e70787614fe91b9756c639a050fe1b99": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "05f76ac1853aa68fbf941ffa4d8028845047cac35413ff123e29aef805e212a7": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "117080870885c5bc4b8e9938f3c63c14df9df7e9857b24f3f783152a133abb94": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "1202d5e513af7cc8bdd4b234df96b2678ae2ab3fbe48146284d4f700de6e31a3": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "1379f7fe6df9fa7a05be5aebbad3b8115659a66c17635afa7609b8858cb8a3f6": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "1c37d5ae9ca042288ede6986d1f2305a66c93884edfe5badc3775e0b71466977": {
   "impact": "Optimization",
   "check": "constable-states",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "2220ddd5798713ca10db57cec6625dafabbea21db18d33f987998bcbfd03a9b1": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "227148443afc51b985580d1d339d34e63bfda9d37986435b269277e4af36440d": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "248fad68f3e3170e36924a3945159b6d693a09e063be2372d72137853157edbe": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "25e42018d65983b222e4cc23d2bd5b1c649535bf1c450a4eb45f919bb77b17a5": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "28aa9d165b1cfd81da87c6bbbb697ab40ad27a31fb44cc6192af95a370cd2046": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "2b863ca1ed536b0575ce497f8f7e55c056b33fea472be832a19d93dbc5b5be13": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "4227812c3eca0db3f65cee0437fa9370b66c269992913de0825e0add0249f862": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "4dbaaf8566a1ba0c10542afeb486849ae88db236289823bc185230fdbba7ba2b": {
   "impact": "Optimization",
   "check": "constable-states",
   "where": "contracts/token/src/NOXTokenV3.sol"
  },
+ "4f8ded727cea602f3a14fc4435bfa2947aa184d0029e4915c16a18ae15334fb7": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "5676d9ecfa219d1eac9c026e215c0874e0d01eedceb1574c6d264cb150e5165d": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "5885db8c2f2e446b1b432719b5dd76b50385468ceb52023d08196a3932ece140": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "60fba7b33ba584a49d2d6e634c6a1ec0c852fb2bc4abb3ea947c25375736d9c5": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "8d797b5c804b13a4ac3a0bd44334ad0e426bdae21e52ba157256e9bf1f34d355": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "8e8c3cfbc39c7f1a381510cc763424411ea2c8a5ba5ca0513ad8469f27bf5802": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "9b4aa9267fb7e6b5fd5cb3b1821d04a82369a2e563ec1cd43a78fc8b0bc1dc3d": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "9db8d0ebe3caf6b0d9e8937051c95dd4cacc1e6905cd1d49f560b39cb29ac5b2": {
   "impact": "Optimization",
   "check": "constable-states",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "9f44b291d394b6bd88098d530c74f92e2aa63f9c99df1904fb0636e43cc612fb": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "9fd4052a4e5e04654c348a732e99cfba6d06be3025aec544b9a935c1f18fafc9": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "a204f72219a2f7cf917cd2123a599f8aa34a7363109536b9789d6398cb5fa014": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "a67389675c06dd34b8bfcb3a3fc1b394baebc4599c95630f1adbfdda470bbf78": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "a81009d5f67bee9c47e5c789d9f7d9b7cc1605f91a00581190add208678a8dc4": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  },
  "ae37a1c677a856db080743767993bcef9899bf9e492afb25dfa0c89f1e311b84": {
   "impact": "Optimization",
@@ -789,9 +1229,44 @@
   "check": "constable-states",
   "where": "contracts/token/src/NOXTokenV3.sol"
  },
+ "b5e867b0eecb58f2991d92e58a0ffa2defece842f64320d5a88ac836bbac0ca4": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "b799727f4f4844c5b60702b06d86bdf051a26aae8069fc15e5335509be5ae6bc": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "b8d0cb7476eaf1944443e237c2978e9b2881c8f0f0ea19087c61de2c3656c6f6": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "bdfa43856918bfe9a7f6d069be5c64163d265f25dca30560ade93ce30dfb4216": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
  "c2ca6192c118952792da15934d8784cf86e0bf0cb7fcb4e98801bf697658062c": {
   "impact": "Optimization",
   "check": "constable-states",
   "where": "contracts/token/src/NOXTokenV3.sol"
+ },
+ "c518664ecdac0919a2443b78c40746baa4bacfbb47f009edfa012bee5ae040f5": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "d64c45d269f7b62914e91305d3137a4ce4d3e626328318fca957d37be80bf3f2": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
+ },
+ "e3e43503a56ad7f3624d50c6286cbd455def8f06c9cd449fa3c0d55b2b9a070e": {
+  "impact": "Optimization",
+  "check": "constable-states",
+  "where": "contracts/token/src/NOXTokenFinal.sol"
  }
 }
