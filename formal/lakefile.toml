@@ -1,0 +1,5 @@
+name = "noxfinal"
+defaultTargets = ["NoxFinal"]
+
+[[lean_lib]]
+name = "NoxFinal"
