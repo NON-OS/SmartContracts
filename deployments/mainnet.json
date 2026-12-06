@@ -68,7 +68,7 @@
    "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
    "sourcify_match": "49807408",
    "runtime_length": 21936,
-   "runtime_keccak_masked": "0x7f5dd0a80f9cc0fe95e67bc8df1a4326bde63e37aca616d349114e0e0007694e"
+   "runtime_sha256_masked": "0xf51b3e4ed0a74454e766c6be5b20962784e32c16bc308bd5396d98bb910e93ea"
   },
   {
    "name": "NOX token V3_2 implementation",
@@ -140,7 +140,7 @@
    "deployer": "0xaad6a96cEA6C6A2954D362D9E709CcA9179F5fb0",
    "sourcify_match": "58947108",
    "runtime_length": 22787,
-   "runtime_keccak_masked": "0xc376f81db9a7b55905f6675a2cf5fd305275033356eb505a1dc42c059b7e5086"
+   "runtime_sha256_masked": "0xfe842b304647b86e5ca16ce17fd7ceb359aa87d86d7ec5d7eda6d1247b5c596c"
   },
   {
    "name": "NOX staking V4Restore implementation",
@@ -197,7 +197,7 @@
    "deployer": "0xB715D02F81523a51F12b22f0132cBAB845Ae1773",
    "sourcify_match": "38627614",
    "runtime_length": 22514,
-   "runtime_keccak_masked": "0x0aedbdd468876e35861f3228b0522198525790b3af6a86aeb360edb9621df7d0"
+   "runtime_sha256_masked": "0xfdfbd0c01a87d1578cf6ab957070da2bb743eb11b165f3236d6c0104257d58c5"
   },
   {
    "name": "ZeroState Pass (ZSP)",
@@ -245,7 +245,7 @@
    "deployer": "0xc3235a772926aC06ed9F866e88A36836803483Ac",
    "sourcify_match": "8402517",
    "runtime_length": 9417,
-   "runtime_keccak_masked": "0x0c642c9ccbffdaff8b3f3520404faed609950f2425f22859c49b913bd1740eb4"
+   "runtime_sha256_masked": "0x35c7fc3c244ea6cb658359c86e36c59600244ac6944ebb9d8f3177745d9d7333"
   }
  ]
 }

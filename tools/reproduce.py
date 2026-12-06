@@ -6,7 +6,7 @@ For each entry in deployments/mainnet.json the tool compiles the listed
 source units with the pinned solc release and the recorded settings (solc
 standard JSON; source unit names as at verification, contents read from this
 repository and from the pinned npm packages), then compares the runtime code
-with the recorded on-chain code hash. Immutable values (a UUPS
+with the recorded hash of the on-chain code. Immutable values (a UUPS
 implementation's own address, an owner set at construction) are masked at
 the positions the compiler reports, as Sourcify does. A difference of one
 byte fails.
@@ -35,9 +35,10 @@ SOLC = {  # version -> (release file, sha256), from binaries.soliditylang.org/li
 }
 
 
-def keccak(data):
-    from Crypto.Hash import keccak as k  # pycryptodome
-    return "0x" + k.new(digest_bits=256, data=data).hexdigest()
+def digest(data):
+    """sha256 of the masked runtime: only this tool reads it, and the standard
+    library has it, so the check needs nothing installed."""
+    return "0x" + hashlib.sha256(data).hexdigest()
 
 
 def solc(version):
@@ -102,8 +103,8 @@ def main():
     failed = 0
     for e in entries:
         built, spans = compile_entry(e)
-        got = keccak(masked(built, spans))
-        ok = got == e["runtime_keccak_masked"] and len(built) == e["runtime_length"]
+        got = digest(masked(built, spans))
+        ok = got == e["runtime_sha256_masked"] and len(built) == e["runtime_length"]
         line = f"{e['name']:<28} {e['address']}  {'ok  ' if ok else 'FAIL'} rebuilt {got[:18]}"
         if rpc:
             live = chain_code(rpc, e["address"])
