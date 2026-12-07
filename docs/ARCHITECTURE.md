@@ -121,4 +121,4 @@ per-token URIs, `Ownable`, compiled against OpenZeppelin 4.9.0.
 - `mint` sells passes at `MINT_PRICE`, at most `MAX_PER_WALLET` per address and `MAX_SUPPLY` in total, and forwards the ETH to the immutable `CREATOR_WALLET`. The supply is fully minted ([`ECONOMICS.md`](ECONOMICS.md)); the owner has no mint function.
 - `claim` would let a holder draw a fixed amount of an ERC-20 from an immutable vault once per pass. It is switched off (`claimingActive` is false).
 - Staking reads `balanceOf` for the reward multiplier and `ownerOf` for bindings.
-- Revenue sharing and roles in other NØNOS services are planned for pass holders and are not built.
+- Revenue sharing and roles for pass holders in other NØNOS services are not built.

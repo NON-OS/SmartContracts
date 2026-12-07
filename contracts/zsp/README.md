@@ -18,8 +18,8 @@ also bind a pass to a staking position with `bindZeroStatePass` in
 [`NOXStakingV4.sol`](../staking/src/NOXStakingV4.sol); the binding is
 checked against current ownership and does not change the reward weight.
 
-Revenue sharing and roles in other NØNOS services are planned for pass
-holders and are not built.
+Revenue sharing and roles for pass holders in other NØNOS services are not
+built.
 
 ## Owner
 
