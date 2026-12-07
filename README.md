@@ -10,101 +10,68 @@
 
 # NØNOS smart contracts
 
-This repository contains the Solidity source of the NØNOS contracts deployed
-on Ethereum mainnet: the $NOX token, NOX staking and the ZeroState Pass.
-Each deployed contract can be rebuilt from this repository and compared
-byte for byte with the code on chain, and each is verified on Etherscan and
-Sourcify.
+This repository holds the Solidity source of the NØNOS contracts on Ethereum
+mainnet: the $NOX token, NOX staking and the ZeroState Pass. Every contract
+in [`deployments/mainnet.json`](deployments/mainnet.json) rebuilds from this
+source to the code deployed at its address, and each is verified on
+Etherscan and Sourcify.
 
-## Deployments
+## Trust model
 
-| Contract | Address | Notes |
-|---|---|---|
-| $NOX token | [`0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA`](https://etherscan.io/token/0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA) | ERC-1967 proxy; final implementation at [`0x961df76e…d409`](https://etherscan.io/address/0x961df76e76c4455fb7580A5E0330F03e4C07d409) |
-| NOX staking | [`0xa94d6009790Ba13597A1E1b7cF4e1531eA513613`](https://etherscan.io/address/0xa94d6009790Ba13597A1E1b7cF4e1531eA513613) | ERC-1967 proxy; implementation at [`0x33a701dD…48BB`](https://etherscan.io/address/0x33a701dD66C145772Bf648d3E774E926010e48BB) |
-| ZeroState Pass | [`0x7b575DD8e8b111c52Ab1e872924d4Efd4DF403df`](https://etherscan.io/address/0x7b575DD8e8b111c52Ab1e872924d4Efd4DF403df) | ERC-721; 374 passes, all minted |
-| Multisig | [`0x3a52ea60F61036Afbbec25F46a64485Ac4477Ccc`](https://etherscan.io/address/0x3a52ea60F61036Afbbec25F46a64485Ac4477Ccc) | Safe 1.4.1, 3 of 5 owners |
+- $NOX cannot be upgraded, paused or minted, and no address can be frozen. Its one privileged role, held by the multisig, can only lower the buy and sell tax and is revoked when both reach zero.
+- NOX staking is upgradeable. The multisig holds its admin and upgrade roles and can change any staking rule.
+- The ZeroState Pass is not upgradeable. Its owner can set the metadata URI, switch the pass reward claim on or off, and withdraw ERC-20 tokens held by the contract.
 
-Earlier implementations, creation transactions and compiler settings are
-listed in [`docs/DEPLOYMENTS.md`](docs/DEPLOYMENTS.md) and
-[`deployments/mainnet.json`](deployments/mainnet.json).
+## Addresses
 
-## The $NOX token
-
-| Property | Value |
+| Contract | Address |
 |---|---|
-| Name and symbol | NONOS (NOX) |
-| Decimals | 18 |
-| Buy tax | 0% |
-| Sell tax | 3%, on sales into the NOX/WETH Uniswap V2 pair |
-| Transfer tax | none |
-| Fee handling | 10% of each fee is burned; the rest is sold for ETH and sent to the multisig |
-| Standards | ERC-20, EIP-2612, EIP-3009, ERC-1271 |
+| $NOX token (ERC-1967 proxy) | [`0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA`](https://etherscan.io/token/0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA) |
+| $NOX implementation, since block 26,574,147 | [`0x961df76e76c4455fb7580A5E0330F03e4C07d409`](https://etherscan.io/address/0x961df76e76c4455fb7580A5E0330F03e4C07d409) |
+| NOX staking (ERC-1967 proxy) | [`0xa94d6009790Ba13597A1E1b7cF4e1531eA513613`](https://etherscan.io/address/0xa94d6009790Ba13597A1E1b7cF4e1531eA513613) |
+| NOX staking implementation (`NOXStakingV4Restore`) | [`0x33a701dD66C145772Bf648d3E774E926010e48BB`](https://etherscan.io/address/0x33a701dD66C145772Bf648d3E774E926010e48BB) |
+| ZeroState Pass (ERC-721) | [`0x7b575DD8e8b111c52Ab1e872924d4Efd4DF403df`](https://etherscan.io/address/0x7b575DD8e8b111c52Ab1e872924d4Efd4DF403df) |
+| Multisig (Safe) | [`0x3a52ea60F61036Afbbec25F46a64485Ac4477Ccc`](https://etherscan.io/address/0x3a52ea60F61036Afbbec25F46a64485Ac4477Ccc) |
+| ZeroState Pass owner | [`0xc3235a772926aC06ed9F866e88A36836803483Ac`](https://etherscan.io/address/0xc3235a772926aC06ed9F866e88A36836803483Ac) |
+| Taxed pair (Uniswap V2 NOX/WETH) | [`0x07CE5889D2EB681Af3bD61db24Ab2602c502Bd1B`](https://etherscan.io/address/0x07CE5889D2EB681Af3bD61db24Ab2602c502Bd1B) |
 
-The token runs its final implementation. It cannot be upgraded, and it has
-no blacklist, pause, mint or rescue function. The multisig holds a single
-role that allows it to lower the buy and sell tax; it cannot raise either
-rate, and the role is removed when both reach zero. Tokens bought from the
-pair cannot be sold back into it within the same block.
+[`docs/OPERATIONS.md`](docs/OPERATIONS.md) lists every recorded deployment
+with its creation transaction, and the commands that read the live roles and
+settings.
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how each contract
-works.
+## Verifying the deployed code
 
-## Privileged roles
-
-| Contract | Holder | Permissions |
-|---|---|---|
-| $NOX | multisig | Lower the buy and sell tax. |
-| NOX staking | multisig | Upgrade the implementation, pause, set the early-unlock penalty, genesis time and reward reserve, and withdraw tokens held above the staked total and the reserve. |
-| ZeroState Pass | [`0xc3235a77…83Ac`](https://etherscan.io/address/0xc3235a772926aC06ed9F866e88A36836803483Ac) | Set the metadata URI, switch the contract's reward claim on or off (it is off), withdraw tokens sent to the contract. |
-
-## Repository layout
-
-```
-contracts/
-  token/       $NOX: the final implementation and the versions before it
-  staking/     NOX staking
-  zsp/         ZeroState Pass
-deployments/   addresses, compiler settings and expected code hashes
-formal/        Lean 4 proofs of the token's rules
-tools/         reproducible builds, storage layout and analysis checks
-docs/          architecture, deployments, testing, audits and security
-```
-
-## Getting started
-
-You need [Foundry](https://book.getfoundry.sh), Node.js 18 or later and
-Python 3.10 or later.
+`make verify` needs Python 3 and npm; Foundry is not required.
 
 ```sh
 git clone --recursive https://github.com/NON-OS/SmartContracts.git
 cd SmartContracts
-npm ci --ignore-scripts
+make verify                          # rebuild and compare with the recorded hashes
+make verify-chain RPC=<mainnet-url>  # also compare with the code at each address
 ```
 
-| Command | Description |
+`make verify` installs the pinned OpenZeppelin packages, downloads the
+recorded solc release from binaries.soliditylang.org, checks its sha256, and
+compiles each entry of `deployments/mainnet.json` with its recorded settings.
+Immutable values are masked at the positions the compiler reports, as
+Sourcify does. Any other difference fails the check.
+
+## Documentation
+
+| Document | Content |
 |---|---|
-| `make test` | Unit and fuzz tests. |
-| `make test-fork RPC=<url>` | Adds the tests that run against a fork of mainnet. |
-| `make verify` | Rebuilds every contract and checks its code hash. |
-| `make verify-chain RPC=<url>` | Also compares each build with the code on chain. |
-| `make layout` | Checks the token's storage layout against the previous version. |
-| `make proofs` | Builds the Lean proofs. |
-| `make analyze` | Runs Slither and Aderyn. |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | What each contract does |
+| [`docs/ECONOMICS.md`](docs/ECONOMICS.md) | Tax, burn, fee sale, staking rewards and boosts |
+| [`docs/SECURITY.md`](docs/SECURITY.md) | Reporting, privileged roles, threat model |
+| [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | Deployment record and how the rebuild works |
+| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | Tests, fuzzing, coverage, proofs, analyzers |
+| [`docs/AUDITS.md`](docs/AUDITS.md) | Static analysis findings and their assessment |
+| [`formal/README.md`](formal/README.md) | Lean 4 proofs of the token's rules |
 
-[`docs/TESTING.md`](docs/TESTING.md) describes the test suites and coverage.
-
-## Security
-
-The contracts in this repository have not been audited by a third party.
-Static analysis results, the formal proofs and the internal review are
-documented in [`docs/AUDITS.md`](docs/AUDITS.md).
-
-Please report vulnerabilities privately. See
+Report vulnerabilities privately as described in
 [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## License
 
-Released under the [MIT License](LICENSE).
-`contracts/staking/src/NOXStakingV4Restore.sol` is licensed under
-AGPL-3.0-only, as deployed.
+[MIT](LICENSE). `contracts/staking/src/NOXStakingV4Restore.sol` is licensed
+under AGPL-3.0-only, as deployed.
